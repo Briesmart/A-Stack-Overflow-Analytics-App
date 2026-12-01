@@ -1,0 +1,16 @@
+# Survey data is downloaded by the app, never committed
+data/
+*.parquet
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local tooling
+.claude/
+.streamlit/secrets.toml
