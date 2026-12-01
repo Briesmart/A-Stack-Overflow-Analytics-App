@@ -88,16 +88,21 @@ def bars(table, x, horizontal=True, height=None):
 def gaps(table, x, value="gap", title="Gap (%)"):
     """Positive gaps in blue, negative in orange."""
     t = table.assign(sign=table[value].ge(0).map({True: "above", False: "below"}))
-    fig = px.bar(t, y=x, x=value, color="sign", orientation="h", text=t[value].map("{:+.0f}%".format),
+    fig = px.bar(t, y=x, x=value, color="sign", orientation="h", text=t[value].map(label),
                  color_discrete_map={"above": COLORS[2026], "below": COLORS[2025]},
                  hover_data={"n": True, "sign": False}, height=120 + 35 * len(t))
     fig.update_traces(marker_cornerradius=4, textposition="outside", cliponaxis=False)
     fig.update_layout(showlegend=False)
     low, high = min(t[value].min(), 0), max(t[value].max(), 0)
-    margin = (high - low) * 0.15 + 3  # room for the labels
+    margin = (high - low) * 0.25 + 5  # room for the labels
     fig.update_xaxes(title=title, ticksuffix="%", range=[low - margin * (low < 0), high + margin])
     fig.update_yaxes(title=None)
     return fig
+
+
+def label(x):
+    """'+12%', and '0%' instead of '-0%' for tiny gaps."""
+    return "0%" if abs(x) < 0.5 else f"{x:+.0f}%"
 
 
 def line(table, x, title=""):
